@@ -1,218 +1,72 @@
+# Identity Risk Detection and Monitoring
 
+## 1. Overview
 
-\# Stage 6 — Identity Risk Detection and Monitoring
+The Identity Risk Detection and Monitoring module identifies identity-related risks arising from employee account status, access assignments, inactivity and excessive privileges.
 
+It provides visibility into potentially risky identities and allows findings to be reviewed and tracked.
 
+## 2. Risk Detection Rules
 
-\## 1. Objective
+The platform implements six identity risk detection rules:
 
-
-
-Implement an identity risk detection engine that evaluates employee identities and their active access assignments to identify risky identity conditions.
-
-
-
-The engine supports identity governance by detecting inappropriate access, dormant accounts, excessive permissions, and incomplete identity records.
-
-
-
-\## 2. Business Problem
-
-
-
-Enterprise organizations must continuously evaluate identity and access risk.
-
-
-
-An employee may retain access after leaving an organization. Inactive accounts may remain enabled. Sensitive administrative privileges may be assigned outside the expected department. Employees may accumulate more permissions than their roles require.
-
-
-
-Manual reviews alone may not identify these conditions promptly.
-
-
-
-\## 3. Technology
-
-
-
-\- Python
-
-\- FastAPI
-
-\- PostgreSQL
-
-\- SQLAlchemy
-
-\- React
-
-\- REST APIs
-
-
-
-\## 4. Risk Detection Policies
-
-
-
-| Rule | Detection condition | Severity |
-
+| Rule ID | Detection Condition | Risk Level |
 |---|---|---|
+| RISK-001 | Terminated employees with active access | Critical |
+| RISK-002 | Inactive employees with active access | High |
+| RISK-003 | Dormant identities with no recent activity | Medium |
+| RISK-004 | Sensitive administrative access assigned outside IT | High |
+| RISK-005 | Employees with eight or more active entitlements | Medium |
+| RISK-006 | Active employees with active access assignments but no department | High |
 
-| RISK-001 | Terminated employee with active access | Critical |
+These rules help identify access conditions that may require investigation or corrective action.
 
-| RISK-002 | Inactive employee with active access | High |
+## 3. Risk Scanning
 
-| RISK-003 | Active identity dormant for 90+ days | Medium |
+The platform provides a scanning process that evaluates employee identities and their access assignments against the configured risk rules.
 
-| RISK-004 | Sensitive administrative access outside IT | High |
+Detected risks are stored as identity risk findings.
 
-| RISK-005 | Eight or more active entitlements | Medium |
+Repeated scans update existing findings rather than unnecessarily creating duplicate records for the same employee and rule.
 
-| RISK-006 | Active access without a department | High |
+Resolved findings can reopen when the associated risk condition reappears.
 
+## 4. Finding Management
 
+Identity risk findings support a review workflow with the following statuses:
 
-For identities with no recorded activity, the dormancy policy uses a 30-day account-age threshold.
+- **Open:** A risk has been detected and requires review.
+- **Under Review:** The finding is being investigated.
+- **Resolved:** The identified risk has been addressed.
+- **Accepted Risk:** The organization has accepted the identified risk.
 
+Review decisions are recorded to support tracking and accountability.
 
+## 5. Monitoring and Reporting
 
-\## 5. Detection Process
+The module provides:
 
+- Identity risk dashboard.
+- Configured risk policies.
+- Risk findings inventory.
+- Risk summaries.
+- Detailed identity risk reports.
 
+These features help reviewers monitor identity risks and track their resolution status.
 
-1\. An authorized IGA reviewer initiates an identity risk scan.
+## 6. Implementation
 
-2\. The engine evaluates employee records.
+The module was implemented using:
 
-3\. Active employee-entitlement assignments are retrieved.
+- `IdentityRiskFinding` model for persistent risk records.
+- FastAPI endpoints for risk scanning, finding retrieval, decision updates, summaries, and reporting.
+- PostgreSQL for storing findings.
+- React-based Identity Risk Center for monitoring and review.
 
-4\. Each identity is checked against the six detection policies.
+## 7. Evidence
 
-5\. Evidence is collected for every detected condition.
+Screenshots documenting this module are available in:
 
-6\. New findings are saved to PostgreSQL.
+`evidence/06-identity-risk/`
 
-7\. Existing findings are refreshed instead of duplicated.
-
-8\. Resolved findings are reopened when the risk is detected again.
-
-
-
-\## 6. Risk Finding Lifecycle
-
-
-
-\- Open: A risk condition has been detected.
-
-\- Under Review: An authorized reviewer is investigating it.
-
-\- Resolved: The underlying condition has been remediated.
-
-\- Accepted Risk: The organization has formally accepted the residual risk.
-
-
-
-\## 7. Governance Controls
-
-
-
-\- Only active employees with USER\_ACCESS\_APPROVE can run scans or update findings.
-
-\- Reviewer decisions require explanatory notes.
-
-\- Invalid status transitions are rejected.
-
-\- Findings retain their original detection timestamp and most recent detection timestamp.
-
-\- Scan and decision activities are recorded in the audit log.
-
-\- Repeated scans do not create duplicate employee-rule findings.
-
-
-
-\## 8. API Endpoints
-
-
-
-| Method | Endpoint | Purpose |
-
-|---|---|---|
-
-| POST | /api/v1/identity-risk/scan | Execute risk assessment |
-
-| GET | /api/v1/identity-risk/findings | Retrieve risk findings |
-
-| GET | /api/v1/identity-risk/findings/{id} | Retrieve one finding |
-
-| PATCH | /api/v1/identity-risk/findings/{id}/decision | Update finding status |
-
-| GET | /api/v1/identity-risk/summary | Dashboard metrics |
-
-| GET | /api/v1/identity-risk/report | Identity risk report |
-
-
-
-\## 9. Reporting
-
-
-
-The identity risk report includes:
-
-\- Employee identity and department
-
-\- Risk rule and category
-
-\- Severity
-
-\- Detection description
-
-\- Supporting evidence
-
-\- Review status
-
-\- Detection timestamps
-
-\- Resolution notes
-
-
-
-\## 10. Evidence
-
-
-
-Evidence is stored in:
-
-
-
-evidence/06-identity-risk/
-
-
-
-\## 11. Limitations and Future Improvements
-
-
-
-This is a portfolio implementation, not a production-ready identity risk platform.
-
-
-
-Future improvements include:
-
-\- Reviewer identity derived from authenticated sessions.
-
-\- Scheduled and event-driven risk scans.
-
-\- Configurable thresholds and risk policies.
-
-\- Risk scoring and prioritization.
-
-\- Automated remediation integrations.
-
-\- Exportable reports.
-
-\- Risk trend analytics.
-
-\- Stronger audit-log integrity and authorization.
-
-
-
+The evidence includes the identity risk dashboard, risk policies and risk findings inventory.
