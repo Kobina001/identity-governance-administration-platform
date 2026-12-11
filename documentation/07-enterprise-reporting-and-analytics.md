@@ -1,176 +1,69 @@
+# Enterprise Reporting and Analytics
 
+## 1. Overview
 
-\# Stage 7 — Enterprise Reporting and Analytics
+The Enterprise Reporting and Analytics module provides centralized visibility into identity records, access assignments, certification activities, segregation of duties conflicts and identity-related risks.
 
+It brings together governance information to support access oversight, monitoring and reporting.
 
+## 2. Reporting Capabilities
 
-\## 1. Objective
+The platform provides five main report categories:
 
+### Identity Report
+Provides information about employee identities and their organizational details.
 
+### Access Report
+Provides visibility into employee access assignments and entitlement distribution.
 
-The objective of this stage is to provide consolidated reporting and analytics across the Enterprise Identity Governance and Administration platform.
+### Certification Report
+Summarizes access certification activities and review outcomes.
 
+### SoD Report
+Provides information about segregation of duties conflicts and their risk classifications.
 
+### Identity Risk Report
+Summarizes detected identity risks and their review statuses.
 
-The reporting module brings together identity information, access assignments, access certification, segregation-of-duties conflicts, identity-risk findings and audit activity.
+## 3. Dashboard and Analytics
 
+The reporting dashboard presents key governance metrics to provide an overview of the platform's identity and access governance activities.
 
+The reporting interface organizes information into dedicated report views, allowing users to examine different areas of the platform.
 
-\## 2. Reporting capabilities
+## 4. CSV Export
 
+The module supports exporting report data into CSV files for further analysis and recordkeeping.
 
+The exported reports are:
 
-\### Identity reporting
+- `iga-identities-report.csv`
+- `iga-access-report.csv`
+- `iga-certifications-report.csv`
+- `iga-sod-report.csv`
+- `iga-identity-risk-report.csv`
 
-\- Total employee identities
+These files are available in the project's `reports/` directory.
 
-\- Active, inactive and terminated identities
+## 5. Implementation
 
-\- Department-level identity distribution
+The module was implemented using:
 
-\- Employee identity inventory
+- FastAPI endpoints for dashboard metrics and report retrieval.
+- SQLAlchemy queries for retrieving and aggregating governance data.
+- CSV export functionality.
+- React-based Reporting Center for displaying reports and analytics.
 
+## 6. Evidence
 
+Screenshots documenting this module are available in:
 
-\### Access reporting
+`evidence/07-enterprise-reporting/`
 
-\- Entitlement catalogue
+The exported CSV reports are available in:
 
-\- Active and revoked assignments
+`reports/`
 
-\- Assignment sources
+## 7. Purpose
 
-\- Entitlement usage and risk levels
-
-
-
-\### Certification reporting
-
-\- Total certification campaigns
-
-\- Campaign completion status
-
-\- Certified and revoked decisions
-
-\- Outstanding review decisions
-
-
-
-\### Segregation-of-duties reporting
-
-\- Active and inactive SoD rules
-
-\- Current conflicts based on active assignments
-
-\- Conflict severity distribution
-
-\- Employees associated with conflicting entitlements
-
-
-
-\### Identity-risk reporting
-
-\- Total identity-risk findings
-
-\- Findings by severity
-
-\- Findings by rule
-
-\- Findings by review status
-
-\- Detection and resolution timestamps
-
-
-
-\### Audit reporting
-
-\- Total audit events
-
-\- Activity grouped by action
-
-\- Activity grouped by entity type
-
-\- Recent audit-event history
-
-\- Actor and event details
-
-
-
-\## 3. Report exports
-
-
-
-The platform supports CSV exports for:
-
-\- Identity inventory
-
-\- Access inventory
-
-\- Certification campaigns
-
-\- SoD conflicts
-
-\- Identity-risk findings
-
-\- Audit activity
-
-
-
-\## 4. API endpoints
-
-
-
-| Endpoint | Purpose |
-
-|---|---|
-
-| GET /api/v1/reports/dashboard | Consolidated metrics |
-
-| GET /api/v1/reports/identities | Identity analytics |
-
-| GET /api/v1/reports/access | Access analytics |
-
-| GET /api/v1/reports/certifications | Certification analytics |
-
-| GET /api/v1/reports/sod | SoD analytics |
-
-| GET /api/v1/reports/identity-risk | Identity-risk analytics |
-
-| GET /api/v1/reports/audit | Audit activity |
-
-| GET /api/v1/reports/export/{report\_type} | CSV export |
-
-
-
-\## 5. Data integrity
-
-
-
-Reports are generated from existing platform records.
-
-
-
-SoD conflicts are calculated using active entitlement assignments and active SoD rules. Identity-risk findings are read from the persistent identity-risk findings table.
-
-
-
-The reporting module does not automatically revoke access, modify employee identities, or resolve governance findings.
-
-
-
-\## 6. Security considerations
-
-
-
-The reporting module is a portfolio implementation. Production deployment should enforce authenticated access, role-based authorization, export permissions, audit protection and appropriate restrictions on employee data.
-
-
-
-\## 7. Conclusion
-
-
-
-Stage 7 provides a consolidated reporting layer for identity governance, access oversight, compliance monitoring and audit visibility.
-
-
-
+The reporting module demonstrates how identity governance data can be consolidated into useful reports to support access reviews, risk monitoring, audit activities and organizational oversight.
