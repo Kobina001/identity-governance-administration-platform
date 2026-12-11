@@ -128,7 +128,7 @@ identity-governance-administration-platform/
 │
 ├── reports/
 │
-├── .env.example
+|
 ├── .gitignore
 └── README.md
 ```
@@ -153,7 +153,7 @@ cd identity-governance-administration-platform
 
 Create a PostgreSQL database and a dedicated application database user.
 
-Configure the database connection in your backend `.env` file using the variables documented in `.env`.
+Configure the database connection in your backend `.env`.
 
 
 ### 3. Set Up the Backend
