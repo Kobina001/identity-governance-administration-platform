@@ -1,208 +1,69 @@
+# Identity Repository and Entitlement Management
 
+## 1. Overview
 
-\# Stage 3 — Access Request and Approval Workflow
+This module provides a centralized repository for managing employee identities, organizational departments and access entitlements.
 
+It gives administrators visibility into employee information and the permissions assigned to each identity.
 
+## 2. Employee and Department Management
 
-\## 1. Objective
+The platform maintains employee records containing organizational and identity information.
 
+The repository includes:
 
+- Employee identification and details.
+- Department associations.
+- Employment status tracking.
+- Employee directory and individual employee details.
+- Department-based identity organization.
 
-Implement a controlled access request and approval workflow within the Enterprise Identity Governance and Administration platform.
+The application uses sample organizational data across five departments:
 
+- Finance
+- Human Resources
+- Information Technology
+- Operations
+- Procurement
 
+## 3. Entitlement Catalogue
 
-The workflow ensures that access to enterprise application entitlements is requested for a legitimate business purpose, reviewed by an authorized individual, and provisioned only after approval.
+The entitlement catalogue maintains the access permissions available within the organization.
 
+Each entitlement includes information such as its name, description, and risk classification.
 
+The catalogue supports visibility into available permissions and their associated risk levels.
 
-\## 2. Business Requirements
+## 4. Access Inventory
 
+The access inventory provides visibility into the relationship between employees and their assigned entitlements.
 
+It supports:
 
-\- Employees must provide a business justification.
+- Viewing employee access assignments.
+- Identifying which entitlements are assigned to employees.
+- Monitoring assignment status.
+- Revoking access assignments while preserving their records.
 
-\- Only active employees may submit access requests.
+## 5. Implementation
 
-\- Duplicate pending requests are prevented.
+The module was implemented using:
 
-\- Employees cannot request access they already possess.
+- **Backend:** FastAPI endpoints for employee, entitlement, and access assignment management.
+- **Database:** PostgreSQL with SQLAlchemy models.
+- **Frontend:** React pages for the employee directory, employee details, entitlement catalogue, and access inventory.
 
-\- Direct managers can review requests from their employees.
+The database includes the following core models:
 
-\- Authorized IGA approvers can review eligible requests.
+- `Department`
+- `Employee`
+- `Entitlement`
+- `EmployeeEntitlement`
 
-\- Employees cannot approve their own requests.
+## 6. Evidence
 
-\- Approval automatically provisions the requested entitlement.
+Screenshots documenting this module are available in:
 
-\- Rejection does not grant access.
+`evidence/02-identity-repository/`
 
-\- Every request and decision is auditable.
-
-
-
-\## 3. Technical Implementation
-
-
-
-Backend:
-
-\- Python
-
-\- FastAPI
-
-\- SQLAlchemy
-
-\- PostgreSQL
-
-
-
-Frontend:
-
-\- React
-
-\- Vite
-
-\- JavaScript
-
-\- CSS
-
-
-
-Existing database models:
-
-\- AccessRequest
-
-\- Approval
-
-\- EmployeeEntitlement
-
-\- AuditLog
-
-\- Employee
-
-\- Entitlement
-
-
-
-\## 4. Request Lifecycle
-
-
-
-1\. Employee submits an entitlement request.
-
-2\. System validates employee and entitlement.
-
-3\. System checks for existing active access.
-
-4\. System checks for an existing pending request.
-
-5\. Request is recorded with pending status.
-
-6\. Authorized reviewer retrieves the request.
-
-7\. Reviewer approves or rejects the request.
-
-8\. Approved access is provisioned automatically.
-
-9\. Decision and reviewer comments are recorded.
-
-10\. Audit event is created.
-
-
-
-\## 5. Security and Governance Controls
-
-
-
-\- Active employee validation
-
-\- Duplicate request prevention
-
-\- Existing access validation
-
-\- Manager-based approval authorization
-
-\- IGA approver authorization
-
-\- Self-approval prevention
-
-\- Decision comment validation
-
-\- Approval history preservation
-
-\- Audit logging
-
-
-
-\## 6. API Endpoints
-
-
-
-| Method | Endpoint | Purpose |
-
-|---|---|---|
-
-| POST | /api/v1/access-requests | Submit request |
-
-| GET | /api/v1/access-requests | List requests |
-
-| GET | /api/v1/access-requests/{id} | Retrieve request |
-
-| GET | /api/v1/approvals/pending | Retrieve approval queue |
-
-| POST | /api/v1/access-requests/{id}/decision | Approve or reject |
-
-| GET | /api/v1/employees/{id}/access-requests | Employee request history |
-
-| GET | /api/v1/audit-logs | Retrieve audit events |
-
-
-
-\## 7. Test Scenarios
-
-
-
-\- Successful request submission
-
-\- Successful manager approval
-
-\- Automatic entitlement provisioning
-
-\- Successful request rejection
-
-\- Prevention of self-approval
-
-\- Prevention of duplicate pending requests
-
-\- Prevention of requesting existing access
-
-\- Prevention of access provisioning following rejection
-
-\- Audit event creation
-
-
-
-\## 8. Governance Outcome
-
-
-
-The platform introduces a traceable access request process with approval controls and automated entitlement provisioning.
-
-
-
-Access is no longer assigned solely through manual administrative action. The system records the business justification, approval decision, reviewer, and provisioning event.
-
-
-
-\## 9. Evidence
-
-
-
-Screenshots are stored in:
-
-
-
-evidence/03-access-request-workflow/
-
+The evidence includes the employee directory, employee details, entitlement catalogue and access inventory.
