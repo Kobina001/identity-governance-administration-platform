@@ -1,0 +1,26 @@
+id,employee_number,name,email,job_title,status,department,manager_id,created_at,last_activity_at
+2,EMP-1002,Kofi Boateng,kofi.boateng@apexfinancial.test,Finance Manager,active,Finance,,2026-12-11T08:31:54.050089,2026-12-10T08:31:54.045455
+6,EMP-1006,Akosua Tetteh,akosua.tetteh@apexfinancial.test,HR Manager,active,Human Resources,,2026-12-11T08:31:54.050099,2026-12-10T08:31:54.045667
+11,EMP-1011,Daniel Arthur,daniel.arthur@apexfinancial.test,IT Manager,active,Information Technology,,2026-12-11T08:31:54.050109,2026-12-10T08:31:54.045904
+16,EMP-1016,Joseph Frimpong,joseph.frimpong@apexfinancial.test,Operations Manager,active,Operations,,2026-12-11T08:31:54.050118,2026-12-10T08:31:54.046120
+21,EMP-1021,Michael Badu,michael.badu@apexfinancial.test,Procurement Manager,active,Procurement,,2026-12-11T08:31:54.050127,2026-12-10T08:31:54.046456
+1,EMP-1001,Ama Mensah,ama.mensah@apexfinancial.test,Finance Analyst,active,Finance,2,2026-12-11T08:31:54.050084,2026-12-09T08:31:54.045198
+3,EMP-1003,Abena Owusu,abena.owusu@apexfinancial.test,Accountant,active,Finance,2,2026-12-11T08:31:54.050092,2026-12-06T08:31:54.045519
+4,EMP-1004,Yaw Asare,yaw.asare@apexfinancial.test,Accounts Officer,active,Finance,2,2026-12-11T08:31:54.050095,2026-12-03T08:31:54.045570
+5,EMP-1005,Esi Appiah,esi.appiah@apexfinancial.test,Finance Officer,terminated,Finance,2,2026-12-11T08:31:54.050097,2026-07-14T08:31:54.045619
+7,EMP-1007,Kojo Addo,kojo.addo@apexfinancial.test,HR Officer,active,Human Resources,6,2026-12-11T08:31:54.050101,2026-12-08T08:31:54.045724
+8,EMP-1008,Efua Osei,efua.osei@apexfinancial.test,HR Specialist,active,Human Resources,6,2026-12-11T08:31:54.050103,2026-12-07T08:31:54.045770
+9,EMP-1009,Nana Quaye,nana.quaye@apexfinancial.test,HR Analyst,inactive,Human Resources,6,2026-12-11T08:31:54.050105,2026-08-13T08:31:54.045815
+10,EMP-1010,Kwame Adu,kwame.adu@apexfinancial.test,Payroll Officer,active,Human Resources,6,2026-12-11T08:31:54.050107,2026-12-04T08:31:54.045859
+12,EMP-1012,Michael Ofori,michael.ofori@apexfinancial.test,Systems Administrator,active,Information Technology,11,2026-12-11T08:31:54.050110,2026-12-09T08:31:54.045948
+13,EMP-1013,Priscilla Kumi,priscilla.kumi@apexfinancial.test,IAM Analyst,active,Information Technology,11,2026-12-11T08:31:54.050112,2026-12-08T08:31:54.045991
+14,EMP-1014,Samuel Nartey,samuel.nartey@apexfinancial.test,IT Support Engineer,active,Information Technology,11,2026-12-11T08:31:54.050114,2026-12-06T08:31:54.046035
+15,EMP-1015,Linda Agyeman,linda.agyeman@apexfinancial.test,Network Engineer,active,Information Technology,11,2026-12-11T08:31:54.050116,2026-12-01T08:31:54.046077
+17,EMP-1017,Mabel Sarpong,mabel.sarpong@apexfinancial.test,Operations Analyst,active,Operations,16,2026-12-11T08:31:54.050120,2026-12-07T08:31:54.046163
+18,EMP-1018,Emmanuel Darko,emmanuel.darko@apexfinancial.test,Operations Officer,active,Operations,16,2026-12-11T08:31:54.050122,2026-12-05T08:31:54.046240
+19,EMP-1019,Grace Asante,grace.asante@apexfinancial.test,Quality Analyst,active,Operations,16,2026-12-11T08:31:54.050124,2026-12-02T08:31:54.046310
+20,EMP-1020,Peter Owusu,peter.owusu@apexfinancial.test,Operations Associate,active,Operations,16,2026-12-11T08:31:54.050125,2026-11-29T08:31:54.046365
+22,EMP-1022,Janet Amoah,janet.amoah@apexfinancial.test,Procurement Officer,active,Procurement,21,2026-12-11T08:31:54.050129,2026-12-08T08:31:54.046568
+23,EMP-1023,Isaac Mensimah,isaac.mensimah@apexfinancial.test,Vendor Analyst,active,Procurement,21,2026-12-11T08:31:54.050131,2026-12-06T08:31:54.046650
+24,EMP-1024,Ruth Asiedu,ruth.asiedu@apexfinancial.test,Procurement Analyst,active,Procurement,21,2026-12-11T08:31:54.050133,2026-12-03T08:31:54.046701
+25,EMP-1025,Francis Tandoh,francis.tandoh@apexfinancial.test,Procurement Associate,active,Procurement,21,2026-12-11T08:31:54.050135,2026-11-30T08:31:54.046750

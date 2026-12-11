@@ -1,0 +1,3 @@
+employee_id,employee_number,employee_name,rule_code,rule_name,severity
+11,EMP-1011,Daniel Arthur,SOD-002,User Administration and Access Approval Conflict,high
+21,EMP-1021,Michael Badu,SOD-003,Vendor Creation and Approval Conflict,high

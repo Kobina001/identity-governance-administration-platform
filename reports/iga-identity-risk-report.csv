@@ -1,0 +1,2 @@
+id,rule_code,rule_name,category,severity,employee_id,description,status,detected_at,last_detected_at,resolved_at
+1,RISK-004,Sensitive Administrative Access Outside IT,privileged_access,high,7,An employee outside the IT department holds sensitive administrative entitlements.,open,2026-12-11T13:42:49.390150,2026-12-11T14:00:20.450650,

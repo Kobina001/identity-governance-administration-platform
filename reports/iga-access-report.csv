@@ -1,0 +1,16 @@
+entitlement_id,code,name,application,risk_level,active_assignments
+1,PAYMENT_CREATE,Create Payments,Payment System,high,2
+2,PAYMENT_APPROVE,Approve Payments,Payment System,critical,1
+3,PAYMENT_VIEW,View Payments,Payment System,medium,2
+4,INVOICE_VIEW,View Invoices,Finance Portal,low,3
+5,INVOICE_EDIT,Edit Invoices,Finance Portal,medium,1
+6,EMPLOYEE_RECORDS,Employee Records,HR System,high,3
+7,PAYROLL_VIEW,View Payroll,HR System,high,3
+8,PAYROLL_PROCESS,Process Payroll,HR System,critical,3
+9,USER_ADMIN,User Administration,Identity Platform,critical,2
+10,USER_ACCESS_APPROVE,Approve User Access,Identity Platform,high,2
+11,REPORT_VIEW,View Reports,Reporting Portal,low,10
+12,REPORT_EXPORT,Export Reports,Reporting Portal,medium,3
+13,VENDOR_CREATE,Create Vendors,Procurement System,high,3
+14,VENDOR_APPROVE,Approve Vendors,Procurement System,high,3
+15,SYSTEM_CONFIG,System Configuration,Infrastructure Platform,critical,3
